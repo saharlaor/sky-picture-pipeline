@@ -26,5 +26,20 @@ services:
     depends_on:
       - rem
 
+  redis:
+    image: redis:7
+
+  spm:
+    build:
+      context: .
+      dockerfile: crates/sky-picture-manager/Dockerfile
+    environment:
+      NATS_URL: "nats://nats:4222"
+      REDIS_URL: "redis://redis:6379"
+    depends_on:
+      - nats
+      - redis
+      - rem
+
 volumes:
   jetstream:

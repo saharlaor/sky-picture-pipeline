@@ -1,0 +1,30 @@
+services:
+  nats:
+    image: nats:2
+    command: ["-js", "-sd", "/data"]
+    ports:
+      - "127.0.0.1:${NATS_PORT:-4222}:4222"
+    volumes:
+      - jetstream:/data
+
+  rem:
+    build:
+      context: .
+      dockerfile: crates/resource-exchange-manager/Dockerfile
+    environment:
+      LISTEN_ADDR: "0.0.0.0:7000"
+      NATS_URL: "nats://nats:4222"
+    depends_on:
+      - nats
+
+  sensor:
+    build:
+      context: .
+      dockerfile: crates/sensor-simulator/Dockerfile
+    environment:
+      REM_ADDR: "rem:7000"
+    depends_on:
+      - rem
+
+volumes:
+  jetstream:

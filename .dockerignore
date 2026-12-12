@@ -1,0 +1,7 @@
+.git
+.gitignore
+target
+**/target
+IDEA.md
+.env*
+.DS_Store

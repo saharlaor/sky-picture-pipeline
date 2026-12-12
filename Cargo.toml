@@ -1,3 +1,15 @@
 [workspace]
 resolver = "3"
-members = ["crates/transform-engine", "crates/sensor-simulator"]
+members = [
+    "crates/common",
+    "crates/resource-exchange-manager",
+    "crates/sensor-simulator",
+    "crates/transform-engine",
+    "crates/transport-accessor",
+]
+
+[workspace.dependencies]
+common = { path = "crates/common" }
+crossbeam-channel = "=0.5.15"
+tokio = { version = "=1.48.0", features = ["sync"] }
+tracing = "=0.1.44"

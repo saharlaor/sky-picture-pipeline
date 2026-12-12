@@ -1,6 +1,6 @@
 use std::sync::atomic::{AtomicBool, AtomicU64};
 
-#[derive(Debug, PartialEq, serde::Serialize)]
+#[derive(Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Track {
     pub sensor_id: u16,
     pub seq: u32,
@@ -32,4 +32,41 @@ pub struct Stats {
 pub struct State {
     pub stopping: AtomicBool,
     pub stats: Stats,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Track;
+
+    #[test]
+    fn track_round_trips_phase_1_json() {
+        let json = serde_json::json!({
+            "sensor_id": 7,
+            "seq": 123456,
+            "timestamp_us": 1700000000123456_u64,
+            "target_id": 42,
+            "range_m": 1250.5,
+            "azimuth_deg": 90.25,
+            "elevation_deg": 12.75,
+            "radial_velocity_mps": -35.5,
+            "rcs_dbsm": -3.25,
+            "received_at_us": 1700000000123789_u64
+        });
+        let expected = Track {
+            sensor_id: 7,
+            seq: 123456,
+            timestamp_us: 1700000000123456,
+            target_id: 42,
+            range_m: 1250.5,
+            azimuth_deg: 90.25,
+            elevation_deg: 12.75,
+            radial_velocity_mps: -35.5,
+            rcs_dbsm: -3.25,
+            received_at_us: 1700000000123789,
+        };
+
+        let track: Track = serde_json::from_value(json.clone()).unwrap();
+        assert_eq!(track, expected);
+        assert_eq!(serde_json::to_value(track).unwrap(), json);
+    }
 }

@@ -4,6 +4,7 @@ members = [
     "crates/common",
     "crates/resource-exchange-manager",
     "crates/sensor-simulator",
+    "crates/sky-picture-manager",
     "crates/transform-engine",
     "crates/transport-accessor",
 ]
